@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Authorized EPIC card record lookup">
+  <title>EPIC Desk — Voter Record Lookup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">E</span><span>EPIC<span class="brand-light">DESK</span></span></a><div class="secure-pill"><span class="pulse"></span> SECURE WORKSPACE</div></header>
+    <section class="hero"><div class="eyebrow"><span class="eyebrow-line"></span> RECORD MANAGEMENT PORTAL</div><h1>Find a record.<br><span>With confidence.</span></h1><p class="hero-copy">Search the connected electoral roll spreadsheet using an EPIC card number and view the matching record details.</p></section>
+    <section class="panel" id="loginPanel">
+      <div class="panel-heading"><div><div class="step-label">ACCESS REQUIRED</div><h2>Sign in to continue</h2><p>Only authorized staff can access voter records.</p></div><div class="icon-lock">⌑</div></div>
+      <form id="loginForm" class="search-form"><label for="password">ACCESS PASSWORD</label><div class="input-wrap"><input id="password" type="password" placeholder="Enter your access password" autocomplete="current-password" required><button class="primary-btn" type="submit">Sign in <span>→</span></button></div><div class="message" id="loginMessage" role="status"></div></form>
+    </section>
+    <section class="panel hidden" id="searchPanel">
+      <div class="panel-heading"><div><div class="step-label">RECORD SEARCH</div><h2>EPIC number lookup</h2><p>Enter the EPIC number exactly as it appears on the card.</p></div><div class="icon-search">⌕</div></div>
+      <form id="searchForm" class="search-form"><label for="epic">EPIC CARD NUMBER</label><div class="input-wrap"><input id="epic" type="text" placeholder="e.g. ABC1234567" maxlength="25" autocomplete="off" spellcheck="false" required><button class="primary-btn" id="searchButton" type="submit">Search record <span>→</span></button></div><div class="hint">Letters and numbers · Search is limited to authorized access</div></form>
+      <div class="message" id="searchMessage" role="status"></div>
+      <section id="results" class="results hidden" aria-live="polite"><div class="result-top"><div><div class="step-label">SEARCH RESULT</div><h3>Record details</h3></div><span class="result-count" id="resultCount"></span></div><div id="recordCards" class="record-grid"></div></section>
+      <div class="panel-footer"><span class="footer-dot"></span> Data retrieved from the connected Google Sheet <button id="logoutButton" class="text-btn" type="button">Sign out</button></div>
+    </section>
+    <footer class="footer"><span>EPIC DESK <span class="copyright">© 2026</span></span><span>PRIVATE · AUTHORIZED ACCESS ONLY</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
